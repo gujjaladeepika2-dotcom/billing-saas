@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillOps Pro</title>
+    <link rel="stylesheet" href="styles.css?v=motion-1" />
+  </head>
+  <body>
+    <div class="motion-bg" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">B</div>
+          <div>
+            <strong>BillOps Pro</strong>
+            <span>Role-based billing</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Billing sections">
+          <button class="nav-item active" data-view="overview"><span>01</span> Overview</button>
+          <button class="nav-item" data-view="subscriptions"><span>02</span> Subscriptions</button>
+          <button class="nav-item" data-view="invoices"><span>03</span> Invoices</button>
+          <button class="nav-item" data-view="access"><span>04</span> Access</button>
+        </nav>
+
+        <section class="role-card">
+          <label for="roleSelect">Impersonate role</label>
+          <select id="roleSelect"></select>
+          <p id="roleSummary"></p>
+        </section>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Finance console</p>
+            <h1 id="pageTitle">Billing Command Center</h1>
+            <p class="page-subtitle">Subscription spend, controls, approvals, invoices, and role access in one governed workspace.</p>
+          </div>
+          <div class="top-actions">
+            <button class="secondary-button" data-action="refresh">Sync usage</button>
+            <button class="secondary-button" data-action="download-invoice">Download latest</button>
+            <button class="primary-button" data-action="update-payment">Update payment</button>
+          </div>
+        </header>
+
+        <section class="command-bar" aria-label="Billing account summary">
+          <div>
+            <span>Billing owner</span>
+            <strong id="billingEmail">ap@northstar.app</strong>
+          </div>
+          <div>
+            <span>Purchase order</span>
+            <strong id="purchaseOrder">PO-2026-0418</strong>
+          </div>
+          <div>
+            <span>Workspace</span>
+            <strong id="workspaceName">northstar.app</strong>
+          </div>
+          <div>
+            <span>Session role</span>
+            <strong id="sessionRole">Owner</strong>
+          </div>
+        </section>
+
+        <section class="account-band">
+          <div class="account-glow" aria-hidden="true"></div>
+          <div class="account-art" aria-hidden="true">
+            <div class="card-visual">
+              <span></span>
+              <strong>4242</strong>
+              <small>Corporate card</small>
+            </div>
+          </div>
+          <div class="account-copy">
+            <span class="status-pill" id="accountStatus">Active</span>
+            <h2 id="companyName">Northstar Analytics</h2>
+            <p id="accountMeta"></p>
+            <div class="hero-actions">
+              <button class="glass-button" data-action="change-plan">Review subscription</button>
+              <button class="glass-button" data-action="approve-spend">Approve spend</button>
+            </div>
+          </div>
+          <div class="renewal-box">
+            <span>Next renewal</span>
+            <strong id="renewalDate"></strong>
+            <small id="renewalAmount"></small>
+          </div>
+        </section>
+
+        <section class="view active" id="overview">
+          <div class="metric-grid">
+            <article class="metric">
+              <span>Monthly committed spend</span>
+              <strong id="monthlySpend">$0</strong>
+              <small>Includes active seats and add-ons</small>
+            </article>
+            <article class="metric">
+              <span>Forecast variance</span>
+              <strong id="forecastVariance">+8.4%</strong>
+              <small>Against approved budget</small>
+            </article>
+            <article class="metric">
+              <span>Billing health</span>
+              <strong id="billingHealth">98%</strong>
+              <small>Autopay, tax, and access checks</small>
+            </article>
+            <article class="metric">
+              <span>Open approvals</span>
+              <strong id="approvalCount">3</strong>
+              <small>Waiting on finance owner</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel wide">
+              <div class="panel-head">
+                <div>
+                  <h3>Usage and entitlements</h3>
+                  <p>Track plan consumption before overage charges land.</p>
+                </div>
+                <button class="icon-button" title="Refresh usage" data-action="refresh">R</button>
+              </div>
+              <div id="usageList" class="usage-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Spend approvals</h3>
+                  <p>Role-gated actions with audit notes.</p>
+                </div>
+              </div>
+              <div class="approval-list" id="approvalList"></div>
+            </section>
+          </div>
+
+          <div class="dashboard-grid secondary-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Billing controls</h3>
+                  <p>Operational safeguards for payment, tax, and spend limits.</p>
+                </div>
+              </div>
+              <div class="control-list" id="controlList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Audit trail</h3>
+                  <p>Recent billing events visible to permitted roles.</p>
+                </div>
+              </div>
+              <div class="audit-list" id="auditList"></div>
+            </section>
+          </div>
+
+          <div class="analytics-grid">
+            <section class="panel spend-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Spend trend</h3>
+                  <p>Six-month committed spend with projected renewal movement.</p>
+                </div>
+                <span class="badge neutral">Forecast</span>
+              </div>
+              <div class="trend-chart" id="trendChart"></div>
+            </section>
+
+            <section class="panel insight-panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Finance insights</h3>
+                  <p>Signals that usually matter before a renewal conversation.</p>
+                </div>
+              </div>
+              <div class="insight-list" id="insightList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="subscriptions">
+          <div class="plan-grid" id="planGrid"></div>
+          <section class="panel matrix-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Entitlement matrix</h3>
+                <p>Current controls attached to the active subscription.</p>
+              </div>
+            </div>
+            <div class="entitlement-grid" id="entitlementGrid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="invoices">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Invoice history</h3>
+                <p>Auditable billing records for finance and procurement.</p>
+              </div>
+              <button class="secondary-button small" data-action="export-csv">Export CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Owner</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="access">
+          <section class="panel permission-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Role permissions</h3>
+                <p>Use this matrix to validate who can change billing-critical settings.</p>
+              </div>
+            </div>
+            <div class="permission-grid" id="permissionGrid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Billing access</h3>
+                <p>Users can see only what their role allows.</p>
+              </div>
+              <button class="primary-button small" data-action="invite-user">Invite user</button>
+            </div>
+            <div class="member-list" id="memberList"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=motion-1" defer></script>
+  </body>
+</html>

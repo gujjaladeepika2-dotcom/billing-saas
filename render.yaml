@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: scholar-billing-api
+    env: node
+    plan: free
+    repo: "<your-git-repo-url>"
+    branch: main
+    buildCommand: "npm --prefix client run build"
+    startCommand: "npm start"
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+    healthCheckPath: "/api/health"
